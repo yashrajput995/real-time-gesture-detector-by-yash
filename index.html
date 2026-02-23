@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture Navigator | Real-time Hand Recognition</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Experience real-time hand gesture recognition with MediaPipe. Control and interact using intuitive hand signs.">
+    <meta property="og:title" content="Gesture Navigator">
+    <meta property="og:description" content="Premium real-time hand gesture detector with cool visuals.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- MediaPipe Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="bg-layer"></div>
+    <div class="blob"></div>
+
+    <div class="header">
+        <h1>Gesture <span>Navigator</span></h1>
+        <p>ADVANCED REAL-TIME HAND RECOGNITION</p>
+    </div>
+
+    <div class="container">
+        <!-- Main Viewer -->
+        <div class="viewer-section">
+            <div class="video-wrapper">
+                <video id="webcam" autoplay playsinline></video>
+                <canvas id="output_canvas"></canvas>
+            </div>
+            <div style="margin-top: 1rem; color: var(--text-muted); font-size: 0.8rem; text-align: center;">
+                Processing at 60 FPS • Low Latency Neural Inference
+            </div>
+        </div>
+
+        <!-- Info & Controls -->
+        <div class="info-section">
+            <div class="card status-card">
+                <div id="status-dot" class="status-dot"></div>
+                <div>
+                    <div style="font-weight: 600;">System Status</div>
+                    <div id="status-text" style="font-size: 0.9rem; color: var(--text-muted);">Initializing Engine...
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="gesture-display" id="gesture-container">
+                    <div class="gesture-icon" id="gesture-emoji">👋</div>
+                    <div class="gesture-text" id="gesture-name">Waiting...</div>
+                    <p id="gesture-desc" style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem;">Show
+                        your hand to the camera</p>
+                </div>
+            </div>
+
+            <div class="card controls-card">
+                <h3
+                    style="margin-bottom: 1.25rem; font-size: 1.1rem; color: var(--text-muted); font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em;">
+                    Supported Signs</h3>
+                <div class="interaction-grid">
+                    <div class="gesture-hint">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">✊</div>
+                        <div>Fist</div>
+                    </div>
+                    <div class="gesture-hint">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">✌️</div>
+                        <div>Victory</div>
+                    </div>
+                    <div class="gesture-hint">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">👍</div>
+                        <div>Like</div>
+                    </div>
+                    <div class="gesture-hint">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">🖐️</div>
+                        <div>Palm</div>
+                    </div>
+                </div>
+                <button class="btn" id="toggle-camera">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 7l-7 5 7 5V7z" />
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                    </svg>
+                    Start Detection
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
