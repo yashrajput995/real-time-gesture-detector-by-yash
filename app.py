@@ -16,7 +16,7 @@ hands = mp_hands.Hands(
 )
 mp_drawing = mp.solutions.drawing_utils
 
-# Global variable to store the latest gesture
+
 current_gesture = "None"
 lock = threading.Lock()
 
@@ -25,7 +25,7 @@ def count_fingers(hand_landmarks, handedness):
     fingers = []
     is_right = handedness.classification[0].label == 'Right'
     
-    # Thumb
+  
     if is_right:
         if landmarks[mp_hands.HandLandmark.THUMB_TIP].x < landmarks[mp_hands.HandLandmark.THUMB_IP].x:
             fingers.append(1)
@@ -75,7 +75,7 @@ def generate_frames():
         detected_gesture = "None"
         
         if results.multi_hand_landmarks and results.multi_handedness:
-            # We only evaluate the first detected hand for the gesture panel
+            
             for hand_landmarks, handedness in zip(results.multi_hand_landmarks, results.multi_handedness):
                 mp_drawing.draw_landmarks(img, hand_landmarks, mp_hands.HAND_CONNECTIONS,
                     mp_drawing.DrawingSpec(color=(121, 22, 76), thickness=2, circle_radius=4),
@@ -87,18 +87,17 @@ def generate_frames():
                 with lock:
                     current_gesture = detected_gesture
                     
-                # To prevent flickering of multiple gestures when 2 hands are detected, just break 
-                # or evaluate one. Here we process the first one found.
+             
                 break
         else:
             with lock:
                 current_gesture = "None"
                 
-        # Encode frame
+        
         ret, buffer = cv2.imencode('.jpg', img)
         frame = buffer.tobytes()
         
-        # Yield multipart response
+       
         yield (b'--frame\r\n'
                b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
                
@@ -118,5 +117,5 @@ def get_gesture():
         return jsonify({'gesture': current_gesture})
 
 if __name__ == '__main__':
-    # Threaded ensures OpenCV video capturing runs in one thread, HTTP server runs in others
+  
     app.run(host='0.0.0.0', port=5000, debug=False, threaded=True)

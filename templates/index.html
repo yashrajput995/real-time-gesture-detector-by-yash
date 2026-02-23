@@ -35,7 +35,7 @@
             position: relative;
         }
 
-        /* Abstract Background Orbs */
+        
         .orb {
             position: absolute;
             border-radius: 50%;
@@ -320,7 +320,6 @@
         const gesturePanel = document.getElementById('gesture-panel');
         let currentGesture = "Connecting...";
 
-        // Map gestures to emojis
         const gestureMap = {
             "Fist": "✊",
             "Open Hand": "🖐️",
@@ -341,19 +340,19 @@
                 if (data.gesture && data.gesture !== currentGesture) {
                     currentGesture = data.gesture;
 
-                    // Trigger text animation
+                  
                     gestureValue.textContent = currentGesture;
                     gestureValue.classList.remove('pop-in');
-                    void gestureValue.offsetWidth; // reset CSS animation state
+                    void gestureValue.offsetWidth; 
                     gestureValue.classList.add('pop-in');
 
-                    // Trigger icon animation
+                    
                     gestureIcon.textContent = gestureMap[currentGesture] || "✨";
                     gestureIcon.classList.remove('pop-in');
                     void gestureIcon.offsetWidth;
                     gestureIcon.classList.add('pop-in');
 
-                    // Panel border glow
+                   
                     if (currentGesture !== "None" && currentGesture !== "Unknown") {
                         gesturePanel.classList.add('active');
                     } else {
@@ -371,7 +370,7 @@
             }
         }
 
-        // Poll gesture API 10 times a second
+      
         setInterval(fetchGesture, 100);
     </script>
 </body>
